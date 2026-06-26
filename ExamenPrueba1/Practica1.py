@@ -75,6 +75,12 @@ def agregar_consola(consolas):
         "precio" : precio,
         "stock" : stock
     } 
+
+    ventas[sigla] = {
+        "precio" : precio,
+        "stock" : stock
+    }
+    print("Consola agregada correctamente!")
         
 def buscar_por_sigla(consolas):
     sigla = input("Ingrese la clave a buscar (Sigla): ").upper()
@@ -98,6 +104,16 @@ def eliminar_consola(consolas):
         print("La sigla ingresada no existe, debe agregarla.")
         return 
 
+def mostrar_consolas(consolas):
+        if consolas == {}:
+            print("No hay consolas registradas, volviendo.")
+            return
+        else:
+            print("=============================")
+            print("LISTADO COMPLETO DE CONSOLAS")
+            print("=============================")
+            for sigla in consolas:
+                print(f"Sigla: {sigla} | {consolas[sigla]["nombre"]} | {consolas[sigla]["fabricante"]} | {consolas[sigla]["año"]} | ${consolas[sigla]["precio"]} | Stock:{consolas[sigla]["stock"]}")
 
 consolas = {}
 ventas = {}
@@ -129,6 +145,7 @@ while True:
         eliminar_consola(consolas)
     elif op == 4:
         print("Mostrando...")
+        mostrar_consolas(consolas)
     elif op == 5:
         print("Saliendo, gracias por usar el sistema.")
         break
