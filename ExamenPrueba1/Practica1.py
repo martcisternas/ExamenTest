@@ -115,6 +115,8 @@ def mostrar_consolas(consolas):
             for sigla in consolas:
                 print(f"Sigla: {sigla} | {consolas[sigla]["nombre"]} | {consolas[sigla]["fabricante"]} | {consolas[sigla]["año"]} | ${consolas[sigla]["precio"]} | Stock:{consolas[sigla]["stock"]}")
 
+            print(f"Total de consolas: {len(consolas)}")
+
 consolas = {}
 ventas = {}
 
