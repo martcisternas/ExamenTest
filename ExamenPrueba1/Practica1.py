@@ -1,0 +1,110 @@
+def agregar_consola(consolas):
+    while True:
+        clave = input("Ingrese la sigla de la consola, Ejemplo ('PS5','XSX','NSW'): ").upper()
+        if clave in consolas:
+            print("La clave no puede existir previamente, ingrese una nueva.")
+            return
+        else:
+            if len(clave) < 2 or len(clave) > 5:
+                print("La clave de la consola debe ser de 2 a 5 caracteres.")
+                continue
+            else:
+                if clave == "":
+                    print("La clave no puede esta vacía")
+                else:
+                    break
+
+    while True:
+        nombre = input("Ingrese nombre de la consola: ")
+        if len(nombre) < 3 or len(nombre) > 40:
+            print("El nombre debe tner entre 3 y 40 caracteres.")
+            continue
+        elif nombre == "":
+            print("El nombre no puede estar vacío.")
+        else:
+            break
+    
+    while True:
+        fabricante = input("Ingrese el fabricante de la consola: ")
+        if len(fabricante) < 2 or len(fabricante) > 30:
+            print("El nombre del fabricante debe tener entre 2 y 30 caracteres.")
+            continue
+        elif fabricante == "":
+            print("El nombre del fabricante no puede estar vacío.")
+            continue
+        else:
+            break
+
+    while True:
+        try:
+            año = int(input("Ingrese el año de lanzamiento: "))
+            if año < 1972 or año > 2025:
+                print("El año debe estar entre 1972 y 2025.")
+                continue
+        except ValueError:
+            print("Ingrese un número entero.")
+            continue
+        break
+
+    while True:
+        try:
+            precio = float(input("Ingrese el precio de la consola: "))
+            if precio <= 0:
+                print("Debe ingresa un número decimal mayor que 0.")
+                continue
+        except ValueError:
+            print("Ingrese un número decimal valido.")
+            continue
+        break
+
+    while True:
+        try:
+            stock = int(input("Ingrese el stock de las consolas: "))
+            if stock < 0:
+                print("El stock no puede ser menor que 0.")
+                continue
+        except ValueError:
+            print("Ingrese un número valido.")
+            continue
+        break
+
+    consolas[clave] = {
+        "nombre" : nombre,
+        "fabricante" : fabricante,
+        "año" : año,
+        "precio" : precio,
+        "stock" : stock
+    } 
+        
+
+ventas = {}
+consolas = {}
+
+while True:
+    print("-----MENU PRINCIPAL-----")
+    print("1. Agregar Consola")
+    print("2. Buscar por sigla")
+    print("3. Eliminar Consola")
+    print("4. Mostrar todas las consolas")
+    print("5. Salir")
+
+    while True:
+        try:
+            op = int(input("Ingrese una opcion: "))
+            break
+        except ValueError:
+            print("Ingrese un número valido entre 1 y 5.")
+            continue
+
+    if op == 1:
+        print("Agregando...")
+        agregar_consola(consolas)
+    elif op == 2:
+        print("Buscando...")
+    elif op == 3:
+        print("Eliminando...")
+    elif op == 4:
+        print("Mostrando...")
+    elif op == 5:
+        print("Saliendo, gracias por usar el sistema.")
+        break
