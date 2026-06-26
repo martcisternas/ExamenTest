@@ -1,15 +1,15 @@
 def agregar_consola(consolas):
     while True:
-        clave = input("Ingrese la sigla de la consola, Ejemplo ('PS5','XSX','NSW'): ").upper()
-        if clave in consolas:
+        sigla = input("Ingrese la sigla de la consola, Ejemplo ('PS5','XSX','NSW'): ").upper()
+        if sigla in consolas:
             print("La clave no puede existir previamente, ingrese una nueva.")
             return
         else:
-            if len(clave) < 2 or len(clave) > 5:
+            if len(sigla) < 2 or len(sigla) > 5:
                 print("La clave de la consola debe ser de 2 a 5 caracteres.")
                 continue
             else:
-                if clave == "":
+                if sigla == "":
                     print("La clave no puede esta vacía")
                 else:
                     break
@@ -68,7 +68,7 @@ def agregar_consola(consolas):
             continue
         break
 
-    consolas[clave] = {
+    consolas[sigla] = {
         "nombre" : nombre,
         "fabricante" : fabricante,
         "año" : año,
@@ -76,9 +76,31 @@ def agregar_consola(consolas):
         "stock" : stock
     } 
         
+def buscar_por_sigla(consolas):
+    sigla = input("Ingrese la clave a buscar (Sigla): ").upper()
+    if sigla in consolas:
+        print("=== Consola Encontrada ===")
+        print(f"Sigla      : {sigla}")
+        print(f"Nombre     : {consolas[sigla]["nombre"]}")
+        print(f"Fabricante : {consolas[sigla]["fabricante"]}")
+        print(f"Año Lanz.  : {consolas[sigla]["año"]}")
+        print(f"Precio     : {consolas[sigla]["precio"]}")
+        print(f"Stock      : {consolas[sigla]["stock"]}")
+    else:
+        print("La sigla ingresada no existe, debe agregarla.")
+        return
 
-ventas = {}
+def eliminar_consola(consolas):
+    sigla = input("Ingrerse la clave a eliminar (Sigla): ").upper()
+    if sigla in consolas:
+        del consolas[sigla]
+    else:
+        print("La sigla ingresada no existe, debe agregarla.")
+        return 
+
+
 consolas = {}
+ventas = {}
 
 while True:
     print("-----MENU PRINCIPAL-----")
@@ -101,8 +123,10 @@ while True:
         agregar_consola(consolas)
     elif op == 2:
         print("Buscando...")
+        buscar_por_sigla(consolas)
     elif op == 3:
         print("Eliminando...")
+        eliminar_consola(consolas)
     elif op == 4:
         print("Mostrando...")
     elif op == 5:
